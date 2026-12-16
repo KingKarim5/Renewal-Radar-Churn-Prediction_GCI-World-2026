@@ -1,0 +1,435 @@
+{
+ "n_customers": 100000,
+ "n_cols": 100,
+ "churn_rate_file": 0.4956,
+ "missing_top": {
+  "numbcars": 0.494,
+  "dwllsize": 0.383,
+  "HHstatin": 0.379,
+  "ownrent": 0.337,
+  "dwlltype": 0.319,
+  "lor": 0.302,
+  "income": 0.254,
+  "adults": 0.23
+ },
+ "arpu": 58.72,
+ "arpu_median": 48.2,
+ "tenure": {
+  "labels": [
+   "1-6",
+   "7-9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14-18",
+   "19-24",
+   "25-36",
+   "37+"
+  ],
+  "churn": [
+   38.4,
+   31.2,
+   40.3,
+   65.1,
+   61.9,
+   55.4,
+   51.9,
+   50.6,
+   50.0,
+   47.3
+  ],
+  "n": [
+   1295,
+   12773,
+   4313,
+   8029,
+   6033,
+   5651,
+   18512,
+   18705,
+   19024,
+   5665
+  ]
+ },
+ "handset": {
+  "labels": [
+   "<6 mo",
+   "6-12 mo",
+   "12-18 mo",
+   "18-24 mo",
+   "24+ mo"
+  ],
+  "churn": [
+   41.7,
+   47.0,
+   53.7,
+   54.0,
+   57.9
+  ],
+  "n": [
+   18327,
+   36356,
+   21138,
+   13367,
+   10811
+  ]
+ },
+ "share_old_handset": 0.453,
+ "churn_old_vs_new": [
+  54.8,
+  45.2
+ ],
+ "usage": {
+  "labels": [
+   "fell >200 min",
+   "fell 50-200",
+   "stable \u00b150",
+   "rose >50"
+  ],
+  "churn": [
+   55.0,
+   50.7,
+   48.9,
+   46.4
+  ]
+ },
+ "price": {
+  "labels": [
+   "<$40",
+   "$40-80",
+   "$80-130",
+   "$130+"
+  ],
+  "churn": [
+   57.5,
+   50.7,
+   46.4,
+   44.9
+  ]
+ },
+ "care": {
+  "labels": [
+   "0 calls",
+   "0-3",
+   "3+"
+  ],
+  "churn": [
+   51.8,
+   48.0,
+   44.7
+  ]
+ },
+ "combo": {
+  "labels": [
+   "Neither",
+   "Old handset only",
+   "Renewal window only",
+   "Both"
+  ],
+  "churn": [
+   39.2,
+   54.7,
+   64.1,
+   58.1
+  ],
+  "n": [
+   41448,
+   44490,
+   13236,
+   826
+  ]
+ },
+ "window_share": 0.141,
+ "window_churn": 63.7,
+ "pre_window_churn": 33.5,
+ "models": {
+  "Always 'stay' (baseline)": {
+   "cv_auc": 0.5,
+   "cv_sd": 0.0,
+   "test_auc": 0.5,
+   "test_acc": 0.5044
+  },
+  "Logistic regression": {
+   "cv_auc": 0.6593,
+   "cv_sd": 0.002,
+   "test_auc": 0.6617,
+   "test_acc": 0.6158
+  },
+  "Decision tree": {
+   "cv_auc": 0.6529,
+   "cv_sd": 0.0046,
+   "test_auc": 0.6536,
+   "test_acc": 0.6076
+  },
+  "Random forest": {
+   "cv_auc": 0.6862,
+   "cv_sd": 0.0044,
+   "test_auc": 0.6861,
+   "test_acc": 0.6308
+  },
+  "LightGBM (tuned)": {
+   "cv_auc": 0.7037,
+   "cv_sd": 0.0036,
+   "test_auc": 0.7032,
+   "test_acc": 0.6428
+  }
+ },
+ "lgb_params": {
+  "num_leaves": 63,
+  "learning_rate": 0.03,
+  "min_child_samples": 100,
+  "n_estimators": 416
+ },
+ "lgb_test": {
+  "auc": 0.7032,
+  "acc": 0.6428,
+  "recall": 0.6422,
+  "precision": 0.6389
+ },
+ "deciles": [
+  81.0,
+  69.2,
+  59.7,
+  58.0,
+  51.2,
+  48.4,
+  43.5,
+  35.6,
+  31.1,
+  17.9
+ ],
+ "lift_top": 1.63,
+ "drivers": {
+  "Usage & spend level": 22.2,
+  "Usage trend (falling minutes / bill)": 19.4,
+  "Other usage & demographics": 18.6,
+  "Handset age & quality": 15.4,
+  "Contract timing (tenure, renewal window)": 6.2,
+  "Region": 6.1,
+  "Credit class & account": 5.6,
+  "Network quality (dropped / blocked)": 5.0,
+  "Customer-care contact": 1.6
+ },
+ "top_features": {
+  "eqpdays": 7.8,
+  "usage_trend_pct": 7.4,
+  "area": 6.1,
+  "months": 4.2,
+  "rev_trend_pct": 3.9,
+  "crclscod": 3.1,
+  "totmrc_Mean": 3.1,
+  "recent_vs_life_mou": 3.0,
+  "hnd_price": 2.2,
+  "handset_years": 2.1
+ },
+ "profile_top20": {
+  "Handset > 12 months": [
+   53.8,
+   45.6
+  ],
+  "In renewal window (11-12 mo)": [
+   31.4,
+   14.1
+  ],
+  "Usage fell > 50 min": [
+   42.7,
+   32.6
+  ],
+  "Actual churn rate": [
+   75.1,
+   49.6
+  ]
+ },
+ "impact": {
+  "Value-ranked (proposal)": {
+   "contacted": 5302.4,
+   "churners_reached": 215.3,
+   "saved": 53.8,
+   "revenue_kept": 132801.0,
+   "cost": 72161.7,
+   "net": 60639.2,
+   "depth": 0.1
+  },
+  "Risk-ranked": {
+   "contacted": 5303.9,
+   "churners_reached": 294.9,
+   "saved": 73.7,
+   "revenue_kept": 91712.9,
+   "cost": 73375.1,
+   "net": 18337.8,
+   "depth": 0.1
+  },
+  "Random list (no model)": {
+   "contacted": 5302.0,
+   "churners_reached": 78.2,
+   "saved": 19.6,
+   "revenue_kept": 27167.6,
+   "cost": 70099.8,
+   "net": -42932.2,
+   "depth": 0.1
+  }
+ },
+ "depth": 0.053,
+ "base_churners_month": 1500.0,
+ "curve": {
+  "Value-ranked (proposal)": [
+   33.3,
+   46.1,
+   49.6,
+   53.2,
+   58.3,
+   59.3,
+   59.8,
+   58.3,
+   57.6,
+   56.8,
+   54.5,
+   50.4,
+   44.6,
+   40.8,
+   33.2,
+   26.5,
+   22.1,
+   17.5,
+   11.6,
+   4.0,
+   -1.0,
+   -7.7,
+   -13.7,
+   -16.9,
+   -23.1,
+   -30.2,
+   -37.9,
+   -46.0,
+   -53.4,
+   -61.5
+  ],
+  "Risk-ranked": [
+   14.1,
+   17.0,
+   18.0,
+   19.4,
+   18.5,
+   17.3,
+   17.4,
+   14.7,
+   13.0,
+   10.1,
+   6.5,
+   -0.7,
+   -3.9,
+   -8.8,
+   -13.5,
+   -19.7,
+   -27.7,
+   -34.2,
+   -38.9,
+   -43.7,
+   -49.5,
+   -54.9,
+   -61.0,
+   -68.1,
+   -76.1,
+   -83.6,
+   -87.8,
+   -95.1,
+   -103.2,
+   -109.2
+  ],
+  "Random list (no model)": [
+   -8.0,
+   -16.8,
+   -23.9,
+   -32.1,
+   -41.0,
+   -48.1,
+   -56.0,
+   -63.0,
+   -72.3,
+   -80.9,
+   -88.9,
+   -97.5,
+   -105.4,
+   -114.2,
+   -122.3,
+   -130.0,
+   -137.8,
+   -147.6,
+   -153.3,
+   -160.7,
+   -167.9,
+   -176.5,
+   -183.8,
+   -193.1,
+   -200.5,
+   -209.0,
+   -217.7,
+   -226.2,
+   -233.9,
+   -241.5
+  ]
+ },
+ "curve_x": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "sens_save": {
+  "10%": 0.09,
+  "15%": 0.22,
+  "25%": 0.73,
+  "35%": 1.6
+ },
+ "sens_pi": {
+  "1.0%": 0.29,
+  "1.5%": 0.73,
+  "2.0%": 1.45
+ },
+ "breakeven_save": 13.1,
+ "annual": {
+  "contacted": 63512.0,
+  "churners_reached": 2584.0,
+  "saved": 646.0,
+  "revenue_kept": 1593611.0,
+  "cost": 864418.0,
+  "net": 729194.0
+ },
+ "assumptions": {
+  "BOOK": 100000,
+  "PI": 0.015,
+  "SAVE": 0.25,
+  "OFFER": 100.0,
+  "DEAD": 0.1,
+  "CONTACT": 3.0,
+  "H": 24
+ },
+ "churn_after": 1.45
+}
